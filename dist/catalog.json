@@ -1,0 +1,30 @@
+{
+  "decks": {
+    "default": { "name": "Стандартная Torn", "enabled": false },
+    "vip_club": {
+      "name": "VIP Club 18+",
+      "enabled": true,
+      "spades":   "https://your-host.github.io/bj-assets/decks/vip_club/spades.webp",
+      "hearts":   "https://your-host.github.io/bj-assets/decks/vip_club/hearts.webp",
+      "diamonds": "https://your-host.github.io/bj-assets/decks/vip_club/diamonds.webp",
+      "clubs":    "https://your-host.github.io/bj-assets/decks/vip_club/clubs.webp",
+      "back":     "https://your-host.github.io/bj-assets/decks/vip_club/back.webp"
+    }
+  },
+  "soundpacks": {
+    "default": { "name": "Без озвучки", "pools": {} },
+    "toxic_ru": {
+      "name": "Токсичный дилер RU",
+      "pools": {
+        "dealer_bj":      ["https://your-host.github.io/bj-assets/sfx/toxic/usaty_pidoras.ogg", "https://your-host.github.io/bj-assets/sfx/toxic/oy_blya.ogg", "https://your-host.github.io/bj-assets/sfx/toxic/opa.ogg"],
+        "dealer_miracle": ["https://your-host.github.io/bj-assets/sfx/toxic/mraz_usataya.ogg", "https://your-host.github.io/bj-assets/sfx/toxic/moshennik.ogg"],
+        "push_robbery":   ["https://your-host.github.io/bj-assets/sfx/toxic/sterva.ogg"],
+        "double_pain":    ["https://your-host.github.io/bj-assets/sfx/toxic/chmo.ogg", "https://your-host.github.io/bj-assets/sfx/toxic/loh.ogg"],
+        "streak_tilt":    ["https://your-host.github.io/bj-assets/sfx/toxic/tilt_1.ogg", "https://your-host.github.io/bj-assets/sfx/toxic/tilt_2.ogg"],
+        "big_save":       ["https://your-host.github.io/bj-assets/sfx/toxic/vytashil.ogg"],
+        "player_bj":      ["https://your-host.github.io/bj-assets/sfx/toxic/syuda.ogg"],
+        "tactical_surr":  ["https://your-host.github.io/bj-assets/sfx/toxic/othod.ogg"]
+      }
+    }
+  }
+}

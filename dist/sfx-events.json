@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "maxDurationMs": 5000,
+  "baseUrl": "https://argoonid.github.io/torn_blackjack/dist/sfx/toxic/",
+  "events": {
+    "player_bj_b2b": {
+      "label": "ДВА БЛЭКДЖЕКА ПОДРЯД!",
+      "priority": 100,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "СЮДА БЛЯ!",
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "dealer_bj_b2b": {
+      "label": "2 БЛЭКДЖЕКА ДИЛЕРА ПОДРЯД",
+      "priority": 100,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "УСАТЫЙ ПИДОРАС",
+      "files": ["blia-ia-tvoiu-mamu-vyebu-suka-bliat-nakhui.mp3", "vykliuchi-ego-na-i.mp3", "TODO_3.mp3"]
+    },
+    "charlie_6": {
+      "label": "6-CARD CHARLIE!",
+      "priority": 98,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "СЮДА БЛЯ!",
+      "files": ["goida.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "epic_comeback": {
+      "label": "КАМБЭК ИЗ БЕЗДНЫ",
+      "priority": 96,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "ВЫТАЩИЛ!",
+      "files": ["gitler.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "streak_lose_7": {
+      "label": "БЕЗДНА (7+ ЛУЗОВ)",
+      "priority": 94,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "МРАЗЬ УСАТАЯ",
+      "files": ["bliaiaiat.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "double_11_brick": {
+      "label": "КИРПИЧ НА ДАБЛЕ С 11",
+      "priority": 90,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "ЧМО",
+      "files": ["ok-pidor.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "double_11_god": {
+      "label": "ДАБЛ С 11 → РОВНО 21!",
+      "priority": 88,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "СЮДА БЛЯ!",
+      "files": ["s-kh-li-tisha-takaia.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "dealer_bj": {
+      "label": "БЛЭКДЖЕК У ДИЛЕРА",
+      "priority": 85,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "УСАТЫЙ ПИДОРАС",
+      "files": ["gay.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "player_bj": {
+      "label": "ТВОЙ БЛЭКДЖЕК",
+      "priority": 84,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "СЮДА БЛЯ!",
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "dealer_4card_miracle": {
+      "label": "ДИЛЕР ДОБРАЛ 20-21 ИЗ 4+ КАРТ",
+      "priority": 82,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "МОШЕННИК",
+      "files": ["brain-fart.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "split_funeral": {
+      "label": "СПЛИТ В ГРОБ (ОБЕ В МИНУС)",
+      "priority": 80,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "МРАЗЬ УСАТАЯ",
+      "files": ["chto-pochemu-ia-che-rnyi.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "split_sweep": {
+      "label": "СПЛИТ ЗАШЁЛ ОБЕИМИ РУКАМИ",
+      "priority": 79,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "ВЫТАЩИЛ!",
+      "files": ["ukh-ty-bliadeg-deg.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "double_push_robbery": {
+      "label": "ОГРАБЛЕНИЕ: ПУШ НА ДАБЛЕ",
+      "priority": 78,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "СТЕРВА",
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "big_save": {
+      "label": "КРУПНОЕ ЗАКРЫТИЕ ДЕФИЦИТА",
+      "priority": 76,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "ВЫТАЩИЛ!",
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "lose_with_20": {
+      "label": "ПРОИГРАЛ С 20 НА РУКАХ",
+      "priority": 75,
+      "chance": 0.9,
+      "cooldown": 10,
+      "wheel": true,
+      "wheelSector": "МОШЕННИК",
+      "files": ["slysh-1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "streak_win_5": {
+      "label": "ВИНСТРИК 5+ ПОДРЯД",
+      "priority": 74,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": true,
+      "wheelSector": "СЮДА БЛЯ!",
+      "files": ["zdravstvuite-nichtozhnye-nishchie-smertnye.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "streak_lose_4": {
+      "label": "ЛУЗСТРИК 4-6 ПОДРЯД",
+      "priority": 72,
+      "chance": 0.9,
+      "cooldown": 12,
+      "wheel": true,
+      "wheelSector": "МРАЗЬ УСАТАЯ",
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "double_pain": {
+      "label": "СЛИВ ОБЫЧНОГО ДАБЛА",
+      "priority": 70,
+      "chance": 0.9,
+      "cooldown": 10,
+      "wheel": true,
+      "wheelSector": "ЧМО",
+      "files": ["stony-250.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "push_robbery": {
+      "label": "ПУШ НА 20 ИЛИ 21",
+      "priority": 68,
+      "chance": 0.85,
+      "cooldown": 15,
+      "wheel": true,
+      "wheelSector": "СТЕРВА",
+      "files": ["okh-zria-ia-tuda-polez.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "charlie_5_tension": {
+      "label": "5 КАРТ НА РУКАХ — ШАГ ДО ЧАРЛИ",
+      "priority": 66,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": false,
+      "files": ["zaika-davai.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "hit_perfect_21": {
+      "label": "ДОБРАЛ РОВНО 21 С 3-5 КАРТ",
+      "priority": 65,
+      "chance": 0.85,
+      "cooldown": 12,
+      "wheel": false,
+      "files": ["pribyl-godzho-satoru.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "bust_22": {
+      "label": "ПЕРЕБОР НА 22",
+      "priority": 62,
+      "chance": 0.75,
+      "cooldown": 15,
+      "wheel": true,
+      "wheelSector": "ЛОХ",
+      "files": ["stop-mne-ne-priiatno.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "win_trash_hand": {
+      "label": "ПОБЕДА С МУСОРОМ (≤16)",
+      "priority": 58,
+      "chance": 0.65,
+      "cooldown": 20,
+      "wheel": false,
+      "files": ["trollface-smile.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "win_1_point": {
+      "label": "ПОБЕДА В ОДНО ОЧКО",
+      "priority": 55,
+      "chance": 0.55,
+      "cooldown": 20,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "split_push": {
+      "label": "СПЛИТ В НОЛЬ (1 WIN / 1 LOSE)",
+      "priority": 54,
+      "chance": 0.8,
+      "cooldown": 15,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "tactical_surr": {
+      "label": "ТАКТИЧЕСКИЙ EARLY SURRENDER",
+      "priority": 52,
+      "chance": 0.7,
+      "cooldown": 15,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "streak_win_3": {
+      "label": "ВИНСТРИК 3 ПОДРЯД",
+      "priority": 50,
+      "chance": 0.75,
+      "cooldown": 25,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "act_split_aces": {
+      "label": "НАЖАЛ СПЛИТ НА ТУЗАХ",
+      "priority": 49,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "act_double_11": {
+      "label": "НАЖАЛ ДАБЛ НА 11",
+      "priority": 48,
+      "chance": 0.9,
+      "cooldown": 8,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "act_double_10": {
+      "label": "НАЖАЛ ДАБЛ НА 10",
+      "priority": 46,
+      "chance": 0.75,
+      "cooldown": 12,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "act_hit_suicide": {
+      "label": "ДОБОР НА ЖЁСТКИХ 15-16+",
+      "priority": 45,
+      "chance": 0.6,
+      "cooldown": 18,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "deal_pair_aces": {
+      "label": "РАЗДАЛИ ДВА ТУЗА ПОД СПЛИТ",
+      "priority": 44,
+      "chance": 1.0,
+      "cooldown": 0,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "deal_11": {
+      "label": "РАЗДАЛИ 11 НА РУКУ",
+      "priority": 42,
+      "chance": 0.65,
+      "cooldown": 15,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "deal_pair_8": {
+      "label": "РАЗДАЛИ ПАРУ ВОСЬМЁРОК",
+      "priority": 40,
+      "chance": 0.7,
+      "cooldown": 20,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "deal_20": {
+      "label": "РАЗДАЛИ ГОТОВЫЕ 20",
+      "priority": 38,
+      "chance": 0.4,
+      "cooldown": 30,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "deal_doom": {
+      "label": "15-16 ПРОТИВ ТУЗА ИЛИ ДЕСЯТКИ",
+      "priority": 36,
+      "chance": 0.5,
+      "cooldown": 25,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "high_stakes_start": {
+      "label": "ВЫСОКИЙ ШАГ ПРОГРЕССИИ (ШАГ 5+)",
+      "priority": 34,
+      "chance": 0.85,
+      "cooldown": 20,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "deck_shuffled": {
+      "label": "КОЛОДА ПЕРЕМЕШАНА",
+      "priority": 25,
+      "chance": 0.35,
+      "cooldown": 45,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    },
+    "refill_detected": {
+      "label": "РЕФИЛЛ ТОКЕНОВ",
+      "priority": 60,
+      "chance": 1.0,
+      "cooldown": 5,
+      "wheel": false,
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+    }
+  }
+}

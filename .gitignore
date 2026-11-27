@@ -1,0 +1,11 @@
+﻿# Зависимости и кэш Cloudflare Wrangler
+torn-bj-worker/node_modules/
+torn-bj-worker/.wrangler/
+torn-bj-worker/.dev.vars
+.env
+
+# Тяжёлые исходники и времянки
+raw_deck/
+dist/sfx/_tmp/
+__pycache__/
+*.pyc
