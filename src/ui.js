@@ -155,11 +155,17 @@
 
     hud.querySelector('#bj-mini-bet').textContent = `$${recBet.toLocaleString()}`;
     hud.querySelector('#bj-rec-bet').textContent = `$${recBet.toLocaleString()}`;
+    hud.querySelector('#bj-balance').textContent = state.balance !== null ? `$${state.balance.toLocaleString()}` : '—';
     hud.querySelector('#bj-deficit').textContent = `$${state.deficit.toLocaleString()}`;
     hud.querySelector('#bj-step').textContent = `${step} (до потолка: ${stepsLeft})`;
     hud.querySelector('#bj-cap').textContent = `$${Math.min(CFG.MAX_TABLE_CAP, state.betCap).toLocaleString()}`;
     hud.querySelector('#bj-streak').textContent = state.streak > 0 ? `+${state.streak}W` : state.streak < 0 ? `${state.streak}L` : '0';
     hud.querySelector('#bj-last-ev').textContent = state.lastEventLabel;
+
+    const baseInp = hud.querySelector('#bj-base-input');
+    if (baseInp && document.activeElement !== baseInp) baseInp.value = state.baseBet;
+    const autoBtn = hud.querySelector('#bj-auto-base');
+    if (autoBtn) autoBtn.classList.toggle('bj-auto-on', Boolean(state.autoBase));
 
     const tokEl = hud.querySelector('#bj-tokens');
     tokEl.textContent = `${state.tokens ?? '—'} (-${state.sessionTokensSpent} | реф:${state.sessionRefills})`;
@@ -200,7 +206,7 @@
     hud.id = 'bj-suite-hud';
     hud.innerHTML = `
       <div id="bj-drag-handle" class="bj-head" title="Перетаскивай за шапку">
-        <strong style="color:#05d9e8">BJ SUITE · v1.6</strong>
+        <strong style="color:#05d9e8">BJ SUITE · v1.6.1</strong>
         <div class="bj-head-btns">
           <input id="bj-acc-input" type="text" value="${state.accountTag}" style="width:68px" title="Тег аккаунта"/>
           <button id="bj-collapse-btn" class="icon-btn" title="Свернуть">—</button>
@@ -217,6 +223,7 @@
           <div><div style="font-size:10px;color:#8f97b3">СЛЕДУЮЩАЯ СТАВКА</div><div id="bj-rec-bet" class="bet-val">$0</div></div>
           <button id="bj-copy-btn">Копировать</button>
         </div>
+        <div class="row"><span>Баланс:</span><span id="bj-balance" style="color:#50fa7b;font-weight:700">—</span></div>
         <div class="row"><span>Дефицит (D):</span><strong id="bj-deficit">$0</strong></div>
         <div class="row"><span>Шаг / Запас:</span><span id="bj-step">1</span></div>
         <div class="row"><span>Потолок стола:</span><span id="bj-cap">—</span></div>
@@ -228,7 +235,7 @@
           <span>База:</span>
           <div>
             <input id="bj-base-input" type="number" value="${state.baseBet}" style="width:74px"/>
-            <button id="bj-auto-base" class="sec">Авто</button>
+            <button id="bj-auto-base" class="sec" title="Автоматически подгонять базу под баланс при D=0">Авто</button>
             <button id="bj-reset-def" class="sec">D=0</button>
           </div>
         </div>
@@ -278,33 +285,41 @@
     hud.querySelector('#bj-acc-input').addEventListener('change', async (e) => {
       const nextTag = e.target.value.trim() || 'acc_1';
       ctx.switchAccount(nextTag);
-      hud.querySelector('#bj-base-input').value = state.baseBet;
       hud.querySelector('#bj-graphite-chk').checked = state.graphiteTheme;
       hud.querySelector('#bj-focus-chk').checked = state.focusOnPanelOpen;
       hud.querySelector('#bj-overlap-chk').checked = state.allowOverlap;
       hud.querySelector('#bj-mute-chk').checked = state.sfxMuted;
       populateSelects(); applyDeckSkin(state.activeDeck); applyHudLayout(); scheduleTableSync();
+      ctx.syncBalanceFromDom();
       await ctx.syncFromNeon();
     });
 
     hud.querySelector('#bj-base-input').addEventListener('change', (e) => {
+      state.autoBase = false;
+      setAccVal('auto_base', false);
       state.baseBet = Math.max(10, parseInt(e.target.value, 10) || 10000);
       setAccVal('base_bet', state.baseBet);
       apiReq('POST', '/prefs', { account_tag: state.accountTag, base_bet: state.baseBet });
       render();
     });
+
     hud.querySelector('#bj-auto-base').addEventListener('click', () => {
-      state.baseBet = BJ.strategy.computeSafeBaseFromBalance(state, CFG);
-      hud.querySelector('#bj-base-input').value = state.baseBet;
-      setAccVal('base_bet', state.baseBet);
+      state.autoBase = true;
+      setAccVal('auto_base', true);
+      ctx.syncBalanceFromDom();
+      ctx.recalcBaseIfAuto(true);
       apiReq('POST', '/prefs', { account_tag: state.accountTag, base_bet: state.baseBet });
       render();
     });
+
     hud.querySelector('#bj-reset-def').addEventListener('click', () => {
       state.deficit = 0; setAccVal('deficit', 0);
-      apiReq('POST', '/prefs', { account_tag: state.accountTag, current_deficit: 0 });
+      ctx.syncBalanceFromDom();
+      ctx.recalcBaseIfAuto(false);
+      apiReq('POST', '/prefs', { account_tag: state.accountTag, current_deficit: 0, base_bet: state.baseBet });
       render();
     });
+
     hud.querySelector('#bj-deck-sel').addEventListener('change', (e) => {
       state.activeDeck = e.target.value; setAccVal('deck', state.activeDeck);
       applyDeckSkin(state.activeDeck);

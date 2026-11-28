@@ -9,8 +9,16 @@
     return parseInt(r, 10) || 0;
   }
 
+  function roundNiceBet(val) {
+    if (val >= 100_000) return Math.floor(val / 5_000) * 5_000;
+    if (val >= 10_000) return Math.floor(val / 1_000) * 1_000;
+    if (val >= 1_000) return Math.floor(val / 100) * 100;
+    if (val >= 100) return Math.floor(val / 10) * 10;
+    return Math.max(10, Math.floor(val));
+  }
+
   function getProgressionStep(state) {
-    if (state.deficit <= 0 || state.baseBet <= 0) return 1;
+    if (state.deficit <= 0 || state.baseBet <= 0 || state.deficit < state.baseBet) return 1;
     return Math.max(2, Math.ceil(Math.log2(state.deficit / state.baseBet)) + 2);
   }
 
@@ -99,13 +107,19 @@
 
   function computeRecommendedBet(state, CFG) {
     const cap = Math.min(CFG.MAX_TABLE_CAP, state.betCap || CFG.MAX_TABLE_CAP, state.balance ?? CFG.MAX_TABLE_CAP);
-    return Math.max(10, Math.min(state.deficit > 0 ? state.deficit : state.baseBet, cap));
+    const target = state.deficit > 0 ? Math.max(state.deficit, state.baseBet) : state.baseBet;
+    return Math.max(10, Math.min(target, cap));
   }
 
   function computeSafeBaseFromBalance(state, CFG) {
+    if (state.balance === null || state.balance === undefined) return state.baseBet;
     const cap = Math.min(CFG.MAX_TABLE_CAP, state.betCap || CFG.MAX_TABLE_CAP);
-    const bank = Math.min(state.balance ?? cap, cap * 2);
-    return Math.max(10, Math.min(Math.floor(bank / Math.pow(2, CFG.TARGET_STEPS - 1)), Math.floor(cap / Math.pow(2, CFG.TARGET_STEPS - 2))));
+    const bank = Math.max(10, Math.min(state.balance, cap * 2));
+    const raw = Math.min(
+      Math.floor(bank / Math.pow(2, CFG.TARGET_STEPS - 1)),
+      Math.floor(cap / Math.pow(2, CFG.TARGET_STEPS - 2))
+    );
+    return Math.max(10, roundNiceBet(raw));
   }
 
   function computeStepsLeftToCap(state, CFG) {

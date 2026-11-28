@@ -168,36 +168,39 @@ body.bj-graphite-theme .blackjack-wrap ul.tm-buttons-wrap a[data-bj-rec="avoid"]
 .blackjack-wrap img.bl-btn[data-bj-rec="avoid"] { filter: grayscale(1) opacity(0.4) !important; }
 
 /* БАННЕРЫ РЕЗУЛЬТАТА, YES/NO И ДИНАМИК */
+#bj-suite-hud button#bj-auto-base.bj-auto-on {
+  background: rgba(5, 217, 232, 0.18);
+  color: #8df5ff;
+  border: 1px solid rgba(5, 217, 232, 0.65);
+}
+
 body.bj-graphite-theme .blackjack-wrap .win-lose-wrap {
-  background: linear-gradient(180deg, rgba(11,15,24,0.88) 0%, rgba(11,15,24,0.96) 100%) !important;
-  border: 1px solid rgba(5, 217, 232, 0.35) !important; border-radius: 10px !important;
-  bottom: 74px !important; top: auto !important; padding: 10px 18px !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.78) !important; z-index: 20 !important;
+  left: 50% !important; right: auto !important; transform: translateX(-50%) !important;
+  bottom: 76px !important; top: auto !important;
+  width: auto !important; min-width: 280px !important; max-width: 520px !important; height: auto !important;
+  background: rgba(11, 15, 24, 0.92) !important;
+  border: 1px solid rgba(5, 217, 232, 0.4) !important; border-radius: 12px !important;
+  padding: 12px 24px !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.82) !important; z-index: 20 !important;
+}
+body.bj-graphite-theme .blackjack-wrap .win-lose-wrap .win-lose {
+  display: flex !important; flex-direction: column !important; align-items: center !important; gap: 6px !important;
+  position: static !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important;
+}
+body.bj-graphite-theme .blackjack-wrap .win-lose-wrap .wl-msg,
+body.bj-graphite-theme .blackjack-wrap .win-lose-wrap .wl-info {
+  position: static !important; float: none !important; width: auto !important; height: auto !important;
+  margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1.15 !important;
 }
 body.bj-graphite-theme .blackjack-wrap .win-lose-wrap .continue {
-  display: inline-block !important; margin-top: 6px !important; padding: 5px 18px !important;
-  background: rgba(5, 217, 232, 0.14) !important; border: 1px solid rgba(5, 217, 232, 0.6) !important;
-  border-radius: 6px !important; color: #8df5ff !important; font-weight: 700 !important; cursor: pointer !important;
+  position: static !important; float: none !important; display: inline-flex !important;
+  align-items: center !important; justify-content: center !important;
+  width: auto !important; height: auto !important; margin: 4px 0 0 !important;
+  padding: 7px 22px !important; line-height: 1 !important; font-size: 13px !important; letter-spacing: 1px !important;
+  background: rgba(5, 217, 232, 0.14) !important; border: 1px solid rgba(5, 217, 232, 0.65) !important;
+  border-radius: 8px !important; color: #8df5ff !important; font-weight: 800 !important;
+  text-shadow: 0 0 8px rgba(5, 217, 232, 0.45) !important; cursor: pointer !important;
 }
-body.bj-graphite-theme .blackjack-wrap .game-status-wrap {
-  z-index: 25 !important; background: rgba(10,14,24,0.95) !important;
-  border: 1px solid rgba(255, 42, 109, 0.55) !important; border-radius: 10px !important; color: #e6eefb !important;
-}
-body.bj-graphite-theme .blackjack-wrap .confirm-action,
-body.bj-graphite-theme .blackjack-wrap .bet-confirm .yes,
-body.bj-graphite-theme .blackjack-wrap .bet-confirm .no {
-  display: inline-block !important; padding: 4px 14px !important; margin: 4px 6px !important; border-radius: 6px !important; font-weight: 800 !important; cursor: pointer !important;
-}
-body.bj-graphite-theme .blackjack-wrap .confirm-action.yes,
-body.bj-graphite-theme .blackjack-wrap .bet-confirm .yes { background: rgba(80,250,123,0.16) !important; border: 1px solid #50fa7b !important; color: #a4ffba !important; }
-body.bj-graphite-theme .blackjack-wrap .confirm-action.no,
-body.bj-graphite-theme .blackjack-wrap .bet-confirm .no { background: rgba(255,42,109,0.16) !important; border: 1px solid #ff2a6d !important; color: #ff9bbd !important; }
-body.bj-graphite-theme .blackjack-wrap .sound {
-  right: 18px !important; bottom: 74px !important; top: auto !important; left: auto !important;
-  border-radius: 8px !important; border: 1px solid rgba(5, 217, 232, 0.35) !important;
-  filter: invert(0.92) hue-rotate(180deg) brightness(1.05) !important; opacity: 0.78 !important; z-index: 16 !important;
-}
-body.bj-graphite-theme .blackjack-wrap .sound:hover { opacity: 1 !important; }
 
 /* ================= КОЛЕСО УДАЧИ ================= */
 #bj-wheel-overlay { position: fixed; z-index: 99999; pointer-events: none; transform: translate(-50%, -20%) scale(0.75); opacity: 0; transition: opacity .25s ease, transform .25s ease; }
