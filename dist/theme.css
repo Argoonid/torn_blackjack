@@ -210,3 +210,57 @@ body.bj-graphite-theme .blackjack-wrap .win-lose-wrap .continue {
 .bj-wheel-arrow { color: #05d9e8; font-size: 26px; line-height: 1; margin-top: -8px; text-shadow: 0 0 12px #05d9e8; }
 #bj-wheel-banner { margin-top: 4px; background: rgba(10,12,20,0.92); color: #ff2a6d; border: 1px solid #ff2a6d; padding: 4px 12px; border-radius: 6px; font-weight: 800; font-size: 13px; opacity: 0; transform: translateY(-4px); transition: all .2s ease; white-space: nowrap; }
 #bj-wheel-banner.show { opacity: 1; transform: translateY(0); }
+
+/* ===== v1.6.2 FIXES ===== */
+#bj-suite-hud button#bj-auto-base.bj-auto-on {
+  background: rgba(5, 217, 232, 0.2);
+  color: #8df5ff;
+  border: 1px solid rgba(5, 217, 232, 0.65);
+}
+
+body.bj-graphite-theme .blackjack-wrap .money-wrap {
+  top: 32px !important;
+  left: 42px !important;
+  right: 42px !important;
+}
+
+body.bj-graphite-theme .blackjack-wrap .sound {
+  right: 20px !important;
+  bottom: 72px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  filter: brightness(0.55) saturate(0) !important;
+  opacity: 0.45 !important;
+}
+body.bj-graphite-theme .blackjack-wrap .sound:hover {
+  opacity: 0.85 !important;
+  filter: brightness(0.85) saturate(0) !important;
+}
+
+body.bj-graphite-theme .blackjack-wrap .win-lose-wrap {
+  left: 50% !important; right: auto !important; transform: translateX(-50%) !important;
+  bottom: 76px !important; top: auto !important;
+  width: auto !important; min-width: 280px !important; max-width: 520px !important; height: auto !important;
+  background: rgba(11, 15, 24, 0.92) !important;
+  border: 1px solid rgba(5, 217, 232, 0.4) !important; border-radius: 12px !important;
+  padding: 12px 24px !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.82) !important; z-index: 20 !important;
+}
+body.bj-graphite-theme .blackjack-wrap .win-lose-wrap .win-lose {
+  display: flex !important; flex-direction: column !important; align-items: center !important; gap: 6px !important;
+  position: static !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important;
+}
+body.bj-graphite-theme .blackjack-wrap .win-lose-wrap .wl-msg,
+body.bj-graphite-theme .blackjack-wrap .win-lose-wrap .wl-info {
+  position: static !important; float: none !important; width: auto !important; height: auto !important;
+  margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1.15 !important;
+}
+body.bj-graphite-theme .blackjack-wrap .win-lose-wrap .continue {
+  position: static !important; float: none !important; display: inline-flex !important;
+  align-items: center !important; justify-content: center !important;
+  width: auto !important; height: auto !important; margin: 4px 0 0 !important;
+  padding: 7px 22px !important; line-height: 1 !important; font-size: 13px !important; letter-spacing: 1px !important;
+  background: rgba(5, 217, 232, 0.14) !important; border: 1px solid rgba(5, 217, 232, 0.65) !important;
+  border-radius: 8px !important; color: #8df5ff !important; font-weight: 800 !important;
+  text-shadow: 0 0 8px rgba(5, 217, 232, 0.45) !important; cursor: pointer !important;
+}

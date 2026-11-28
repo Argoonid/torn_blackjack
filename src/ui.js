@@ -157,13 +157,14 @@
     hud.querySelector('#bj-rec-bet').textContent = `$${recBet.toLocaleString()}`;
     hud.querySelector('#bj-balance').textContent = state.balance !== null ? `$${state.balance.toLocaleString()}` : '—';
     hud.querySelector('#bj-deficit').textContent = `$${state.deficit.toLocaleString()}`;
-    hud.querySelector('#bj-step').textContent = `${step} (до потолка: ${stepsLeft})`;
-    hud.querySelector('#bj-cap').textContent = `$${Math.min(CFG.MAX_TABLE_CAP, state.betCap).toLocaleString()}`;
+    hud.querySelector('#bj-step').textContent = `${step} (осталось: ${stepsLeft})`;
     hud.querySelector('#bj-streak').textContent = state.streak > 0 ? `+${state.streak}W` : state.streak < 0 ? `${state.streak}L` : '0';
     hud.querySelector('#bj-last-ev').textContent = state.lastEventLabel;
 
     const baseInp = hud.querySelector('#bj-base-input');
     if (baseInp && document.activeElement !== baseInp) baseInp.value = state.baseBet;
+    const stepsSel = hud.querySelector('#bj-steps-sel');
+    if (stepsSel) stepsSel.value = String(state.targetSteps);
     const autoBtn = hud.querySelector('#bj-auto-base');
     if (autoBtn) autoBtn.classList.toggle('bj-auto-on', Boolean(state.autoBase));
 
@@ -177,7 +178,7 @@
       warnEl.textContent = `⛔ ДРУГОЙ АККАУНТ! Смени тег "${state.accountTag}" — запись в Neon остановлена.`;
     } else if (tokenDanger) {
       warnEl.style.display = 'block';
-      warnEl.textContent = `⚠ Токенов (${state.tokens}) меньше шагов до потолка (${stepsLeft})!`;
+      warnEl.textContent = `⚠ Токенов (${state.tokens}) меньше запаса шагов (${stepsLeft})!`;
     } else {
       warnEl.style.display = 'none';
     }
@@ -206,7 +207,7 @@
     hud.id = 'bj-suite-hud';
     hud.innerHTML = `
       <div id="bj-drag-handle" class="bj-head" title="Перетаскивай за шапку">
-        <strong style="color:#05d9e8">BJ SUITE · v1.6.1</strong>
+        <strong style="color:#05d9e8">BJ SUITE · v1.6.2</strong>
         <div class="bj-head-btns">
           <input id="bj-acc-input" type="text" value="${state.accountTag}" style="width:68px" title="Тег аккаунта"/>
           <button id="bj-collapse-btn" class="icon-btn" title="Свернуть">—</button>
@@ -226,17 +227,22 @@
         <div class="row"><span>Баланс:</span><span id="bj-balance" style="color:#50fa7b;font-weight:700">—</span></div>
         <div class="row"><span>Дефицит (D):</span><strong id="bj-deficit">$0</strong></div>
         <div class="row"><span>Шаг / Запас:</span><span id="bj-step">1</span></div>
-        <div class="row"><span>Потолок стола:</span><span id="bj-cap">—</span></div>
         <div class="row"><span>Стрик:</span><span id="bj-streak">0</span></div>
         <div class="row"><span>Токены:</span><span id="bj-tokens">—</span></div>
         <div class="row"><span>Событие:</span><span id="bj-last-ev" style="color:#ff79c6;max-width:185px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">—</span></div>
         <div id="bj-token-warn"></div>
         <div class="row" style="margin-top:7px">
-          <span>База:</span>
-          <div>
-            <input id="bj-base-input" type="number" value="${state.baseBet}" style="width:74px"/>
-            <button id="bj-auto-base" class="sec" title="Автоматически подгонять базу под баланс при D=0">Авто</button>
-            <button id="bj-reset-def" class="sec">D=0</button>
+          <span>Шаги / База:</span>
+          <div style="display:flex;align-items:center;gap:4px">
+            <select id="bj-steps-sel" title="Запас шагов на баланс" style="width:48px">
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="12">12</option>
+            </select>
+            <input id="bj-base-input" type="number" value="${state.baseBet}" style="width:72px"/>
+            <button id="bj-auto-base" class="sec" title="Автоматически считать базу от баланса при D=0">Авто</button>
+            <button id="bj-reset-def" class="sec" title="Сбросить дефицит и стрик в 0">D=0</button>
           </div>
         </div>
         <div class="row"><span>Колода:</span><select id="bj-deck-sel" style="width:168px"></select></div>
@@ -294,6 +300,17 @@
       await ctx.syncFromNeon();
     });
 
+    hud.querySelector('#bj-steps-sel').addEventListener('change', (e) => {
+      state.targetSteps = Number(e.target.value) || 9;
+      setAccVal('target_steps', state.targetSteps);
+      ctx.syncBalanceFromDom();
+      if (state.autoBase) {
+        ctx.recalcBaseIfAuto(true);
+        apiReq('POST', '/prefs', { account_tag: state.accountTag, base_bet: state.baseBet });
+      }
+      render();
+    });
+
     hud.querySelector('#bj-base-input').addEventListener('change', (e) => {
       state.autoBase = false;
       setAccVal('auto_base', false);
@@ -313,7 +330,10 @@
     });
 
     hud.querySelector('#bj-reset-def').addEventListener('click', () => {
-      state.deficit = 0; setAccVal('deficit', 0);
+      state.deficit = 0;
+      state.streak = 0;
+      setAccVal('deficit', 0);
+      setAccVal('streak', 0);
       ctx.syncBalanceFromDom();
       ctx.recalcBaseIfAuto(false);
       apiReq('POST', '/prefs', { account_tag: state.accountTag, current_deficit: 0, base_bet: state.baseBet });

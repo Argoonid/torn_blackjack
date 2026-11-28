@@ -106,27 +106,37 @@
   }
 
   function computeRecommendedBet(state, CFG) {
-    const cap = Math.min(CFG.MAX_TABLE_CAP, state.betCap || CFG.MAX_TABLE_CAP, state.balance ?? CFG.MAX_TABLE_CAP);
+    const cap = Math.min(CFG.MAX_TABLE_CAP, state.balance ?? CFG.MAX_TABLE_CAP);
     const target = state.deficit > 0 ? Math.max(state.deficit, state.baseBet) : state.baseBet;
     return Math.max(10, Math.min(target, cap));
   }
 
   function computeSafeBaseFromBalance(state, CFG) {
     if (state.balance === null || state.balance === undefined) return state.baseBet;
-    const cap = Math.min(CFG.MAX_TABLE_CAP, state.betCap || CFG.MAX_TABLE_CAP);
-    const bank = Math.max(10, Math.min(state.balance, cap * 2));
+    const steps = Math.max(5, Math.min(14, Number(state.targetSteps) || CFG.TARGET_STEPS));
+    const tableCap = CFG.MAX_TABLE_CAP;
+    const bank = Math.max(10, Math.min(state.balance, tableCap * 2));
+    // В схеме B, B, 2B, 4B... на N шагов требуется ровно B * 2^(N-1) банка и ставка N-го шага B * 2^(N-2) <= tableCap
     const raw = Math.min(
-      Math.floor(bank / Math.pow(2, CFG.TARGET_STEPS - 1)),
-      Math.floor(cap / Math.pow(2, CFG.TARGET_STEPS - 2))
+      Math.floor(bank / Math.pow(2, steps - 1)),
+      Math.floor(tableCap / Math.pow(2, steps - 2))
     );
     return Math.max(10, roundNiceBet(raw));
   }
 
   function computeStepsLeftToCap(state, CFG) {
-    const cap = Math.min(CFG.MAX_TABLE_CAP, state.betCap || CFG.MAX_TABLE_CAP, state.balance ?? CFG.MAX_TABLE_CAP);
-    const nextBet = computeRecommendedBet(state, CFG);
-    if (nextBet <= 0 || cap <= nextBet) return 1;
-    return Math.floor(Math.log2(cap / nextBet)) + 1;
+    const tableCap = CFG.MAX_TABLE_CAP;
+    let bank = state.balance ?? tableCap;
+    let def = state.deficit;
+    let steps = 0;
+    while (steps < 30) {
+      const bet = def > 0 ? Math.max(def, state.baseBet) : state.baseBet;
+      if (bet > bank || bet > tableCap) break;
+      bank -= bet;
+      def += bet;
+      steps++;
+    }
+    return steps;
   }
 
   BJ.strategy = {

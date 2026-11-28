@@ -1,14 +1,14 @@
 // ==UserScript==
 // @name         Torn BJ Suite v1.6 (Modular Neon UI + Button Advisor + 39 SFX)
 // @namespace    torn.bj.suite
-// @version      1.6.0
-// @description  Modular Torn Blackjack suite: button-glow advisor, neon graphite felt, focus spotlight, 39 SFX events and Neon telemetry
+// @version      1.6.2
+// @description  Modular Torn Blackjack suite: button-glow advisor, live balance auto-base, neon graphite felt, focus spotlight, 39 SFX events
 // @updateURL    https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/torn-bj-suite.user.js
 // @downloadURL  https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/torn-bj-suite.user.js
-// @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/strategy.js?v=1.6.0
+// @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/strategy.js?v=1.6.2
 // @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/wheel.js?v=1.6.0
 // @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/audio.js?v=1.6.0
-// @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/ui.js?v=1.6.0
+// @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/ui.js?v=1.6.2
 // @match        https://www.torn.com/page.php?sid=blackjack*
 // @match        https://www.torn.com/loader.php?sid=blackjack*
 // @run-at       document-start
@@ -33,7 +33,7 @@
     CATALOG_URL: 'https://argoonid.github.io/torn_blackjack/dist/catalog.json',
     SFX_CONFIG_URL: 'https://argoonid.github.io/torn_blackjack/dist/sfx-events.json',
     MAX_TABLE_CAP: 100_000_000,
-    TARGET_STEPS: 12,
+    TARGET_STEPS: 9,
     HIGH_STEP_THRESHOLD: 4,
     MAX_SIMULTANEOUS_VOICES: 6,
   };
@@ -51,7 +51,8 @@
 
   const state = {
     accountTag: currentTag, accountMismatch: false,
-    deficit: 0, baseBet: 10_000, betCap: CFG.MAX_TABLE_CAP, balance: null, tokens: null,
+    deficit: 0, baseBet: 10_000, autoBase: true, targetSteps: CFG.TARGET_STEPS,
+    betCap: CFG.MAX_TABLE_CAP, balance: null, tokens: null,
     sessionTokensSpent: 0, sessionRefills: 0, streak: 0,
     lastWasPlayerBj: false, lastWasDealerBj: false,
     activeDeck: 'default', allowOverlap: false, sfxMuted: false,
@@ -69,6 +70,8 @@
     state.accountMismatch = false;
     state.deficit = Number(getAccVal('deficit', 0)) || 0;
     state.baseBet = Number(getAccVal('base_bet', 10_000)) || 10_000;
+    state.autoBase = Boolean(getAccVal('auto_base', true));
+    state.targetSteps = Number(getAccVal('target_steps', CFG.TARGET_STEPS)) || CFG.TARGET_STEPS;
     state.streak = Number(getAccVal('streak', 0)) || 0;
     const tok = getAccVal('last_tokens', null);
     state.tokens = tok === null ? null : Number(tok);
@@ -87,6 +90,40 @@
     state.round = null; state.lastProcessedGameId = null;
   }
   loadLocalAccountState(currentTag);
+
+  function readDomBalance() {
+    const side = document.querySelector('#user-money');
+    if (side) {
+      const dm = side.getAttribute('data-money');
+      const v = dm !== null ? Number(dm) : Number((side.textContent || '').replace(/[^\d]/g, ''));
+      if (!Number.isNaN(v) && v >= 0) return v;
+    }
+    const inp = document.querySelector('.blackjack-wrap input.bet[data-money]');
+    if (inp) {
+      const v = Number(inp.getAttribute('data-money'));
+      if (!Number.isNaN(v) && v >= 0) return v;
+    }
+    return null;
+  }
+
+  function recalcBaseIfAuto(force = false) {
+    if (state.balance === null) return;
+    if (!force && (!state.autoBase || state.deficit > 0)) return;
+    const nextBase = BJ.strategy.computeSafeBaseFromBalance(state, CFG);
+    if (nextBase !== state.baseBet) {
+      state.baseBet = nextBase;
+      setAccVal('base_bet', state.baseBet);
+    }
+  }
+
+  function syncBalanceFromDom() {
+    const bal = readDomBalance();
+    if (bal === null) return;
+    const changed = state.balance !== bal;
+    state.balance = bal;
+    recalcBaseIfAuto(false);
+    if (changed) BJ.ui?.render();
+  }
 
   function verifyAccountBinding(rawUserId) {
     if (!rawUserId) return true;
@@ -165,7 +202,6 @@
       const games = Array.isArray(db.currentGame) ? db.currentGame : [];
       const primary = games[0] || {};
       if (primary.userID) verifyAccountBinding(primary.userID);
-      if (typeof db.betCap === 'number') state.betCap = db.betCap;
       if (typeof db.user?.money === 'number') state.balance = db.user.money;
 
       const gameId = primary.ID || null;
@@ -238,6 +274,8 @@
         else if (delta < 0) { state.deficit += Math.abs(delta); state.streak = state.streak <= 0 ? state.streak - 1 : -1; }
         setAccVal('deficit', state.deficit); setAccVal('streak', state.streak);
 
+        recalcBaseIfAuto(false);
+
         const isPlayerBj = !isSplited && pHand.length === 2 && pScore === 21 && delta > 0;
         const isDealerBj = dHand.length === 2 && dScore === 21 && delta < 0;
         const evs = [];
@@ -287,7 +325,7 @@
           balance_before: startBal, balance_after: endBal, delta, result_raw: String(db.result || 'unknown'), event_tag: chosenTag,
           player_hand: pHand, dealer_hand: dHand, player_score: pScore, dealer_score: dScore,
           splited: r.splited || isSplited, deck_shuffled: Boolean(r.deckShuffled || db.deckShuffled),
-          tokens_after: state.tokens, new_deficit: state.deficit, base_bet: state.baseBet, bet_cap: state.betCap,
+          tokens_after: state.tokens, new_deficit: state.deficit, base_bet: state.baseBet, bet_cap: CFG.MAX_TABLE_CAP,
           current_streak: state.streak, lose_streak_abs: state.streak < 0 ? Math.abs(state.streak) : 0,
         });
         state.round = null;
@@ -302,18 +340,16 @@
     const remote = await apiReq('GET', `/state/${encodeURIComponent(state.accountTag)}`);
     if (!remote) return;
     state.deficit = Number(remote.current_deficit) || 0;
-    state.baseBet = Number(remote.base_bet) || state.baseBet;
+    if (!state.autoBase && remote.base_bet) state.baseBet = Number(remote.base_bet);
     state.streak = Number(remote.current_streak) || 0;
     if (remote.tokens_last != null) state.tokens = Number(remote.tokens_last);
     if (remote.active_deck) state.activeDeck = remote.active_deck;
+    recalcBaseIfAuto(false);
     setAccVal('deficit', state.deficit); setAccVal('base_bet', state.baseBet);
     setAccVal('streak', state.streak); setAccVal('deck', state.activeDeck);
-    const baseInp = document.getElementById('bj-base-input');
-    if (baseInp) baseInp.value = state.baseBet;
     BJ.ui.populateSelects(); BJ.ui.applyDeckSkin(state.activeDeck); BJ.ui.render();
   }
 
-  // Пассивный перехват XHR
   try {
     const win = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
     const origOpen = win.XMLHttpRequest.prototype.open, origSend = win.XMLHttpRequest.prototype.send;
@@ -329,7 +365,6 @@
     };
   } catch {}
 
-  // Команды в меню иконки Tampermonkey
   GM_registerMenuCommand('♠ Показать / Скрыть HUD', () => BJ.ui?.toggleHidden());
   GM_registerMenuCommand('🔑 Задать API Key (Neon)', async () => {
     const val = prompt('Введи API_KEY для синхронизации с Neon (пусто — выключить):', CFG.API_KEY);
@@ -339,7 +374,6 @@
     await syncFromNeon();
   });
 
-  // Мгновенный старт стилей из кэша + фоновое обновление
   let themeStyleEl = null;
   const cachedCss = GM_getValue('bj_theme_css_cache', '');
   if (cachedCss) themeStyleEl = GM_addStyle(cachedCss);
@@ -347,12 +381,18 @@
   window.addEventListener('DOMContentLoaded', async () => {
     try {
       const ctx = {
-        state, CFG, setAccVal, apiReq, syncFromNeon,
+        state, CFG, setAccVal, apiReq, syncFromNeon, syncBalanceFromDom, recalcBaseIfAuto,
         addStyle: GM_addStyle, setClipboard: GM_setClipboard,
         switchAccount: (nextTag) => { GM_setValue('bj_active_tag', nextTag); loadLocalAccountState(nextTag); },
       };
       BJ.audio.init(ctx);
       BJ.ui.mount(ctx);
+
+      syncBalanceFromDom();
+      setTimeout(syncBalanceFromDom, 500);
+      window.addEventListener('focus', syncBalanceFromDom);
+      const moneyEl = document.querySelector('#user-money');
+      if (moneyEl) new MutationObserver(syncBalanceFromDom).observe(moneyEl, { childList: true, characterData: true, subtree: true, attributes: true });
 
       const [freshCss, cat, sfx] = await Promise.all([fetchText(CFG.THEME_CSS_URL), fetchJson(CFG.CATALOG_URL), fetchJson(CFG.SFX_CONFIG_URL)]);
       if (freshCss && freshCss !== cachedCss) {
