@@ -17,11 +17,11 @@
     "reptile_neon": {
       "name": "Reptile Neon 18+",
       "enabled": true,
-      "spades": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/spades.webp",
-      "hearts": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/hearts.webp",
-      "diamonds": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/diamonds.webp",
-      "clubs": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/clubs.webp",
-      "back": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/back.webp"
+      "spades": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/spades.webp?v=2",
+      "hearts": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/hearts.webp?v=2",
+      "diamonds": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/diamonds.webp?v=2",
+      "clubs": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/clubs.webp?v=2",
+      "back": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/back.webp?v=2"
     }
   },
   
