@@ -1,16 +1,30 @@
 {
+  "version": 2,
   "decks": {
-    "default": { "name": "Стандартная Torn", "enabled": false },
+    "default": {
+      "name": "Стандартная Torn",
+      "enabled": false
+    },
     "vip_club": {
       "name": "VIP Club 18+",
       "enabled": true,
-      "spades":   "https://argoonid.github.io/torn_blackjack/dist/decks/vip_club/spades.webp",
-      "hearts":   "https://argoonid.github.io/torn_blackjack/dist/decks/vip_club/hearts.webp",
+      "spades": "https://argoonid.github.io/torn_blackjack/dist/decks/vip_club/spades.webp",
+      "hearts": "https://argoonid.github.io/torn_blackjack/dist/decks/vip_club/hearts.webp",
       "diamonds": "https://argoonid.github.io/torn_blackjack/dist/decks/vip_club/diamonds.webp",
-      "clubs":    "https://argoonid.github.io/torn_blackjack/dist/decks/vip_club/clubs.webp",
-      "back":     "https://argoonid.github.io/torn_blackjack/dist/decks/vip_club/back.webp"
+      "clubs": "https://argoonid.github.io/torn_blackjack/dist/decks/vip_club/clubs.webp",
+      "back": "https://argoonid.github.io/torn_blackjack/dist/decks/vip_club/back.webp"
+    },
+    "reptile_neon": {
+      "name": "Reptile Neon 18+",
+      "enabled": true,
+      "spades": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/spades.webp",
+      "hearts": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/hearts.webp",
+      "diamonds": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/diamonds.webp",
+      "clubs": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/clubs.webp",
+      "back": "https://argoonid.github.io/torn_blackjack/dist/decks/reptile_neon/back.webp"
     }
   },
+  
   "soundpacks": {
     "default": { "name": "Без озвучки", "pools": {} },
     "toxic_ru": {

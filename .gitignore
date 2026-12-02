@@ -9,3 +9,24 @@ raw_deck/
 dist/sfx/_tmp/
 __pycache__/
 *.pyc
+
+# Сырые листы для нарезки (на GitHub Pages не нужны)
+raw_*/
+
+# Cloudflare Worker / Node / секреты
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# Python и временные файлы
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.tmp.*
+
+# Мусор ОС
+.DS_Store
+Thumbs.db

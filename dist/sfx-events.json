@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "maxDurationMs": 5000,
+  "maxDurationMs": 7000,
   "baseUrl": "https://argoonid.github.io/torn_blackjack/dist/sfx/toxic/",
   "events": {
     "player_bj_b2b": {
@@ -10,7 +10,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "СЮДА БЛЯ!",
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["gangsta-paradise-scream.mp3", "sebalos-chudishche.mp3", "a-tebia-eto-ebat-ne-dolzhno.mp3"]
     },
     "dealer_bj_b2b": {
       "label": "2 БЛЭКДЖЕКА ДИЛЕРА ПОДРЯД",
@@ -19,7 +19,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "УСАТЫЙ ПИДОРАС",
-      "files": ["blia-ia-tvoiu-mamu-vyebu-suka-bliat-nakhui.mp3", "vykliuchi-ego-na-i.mp3", "TODO_3.mp3"]
+      "files": ["blia-ia-tvoiu-mamu-vyebu-suka-bliat-nakhui.mp3", "vykliuchi-ego-na-i.mp3", "ia-zhirnyi-ueban.mp3"]
     },
     "charlie_6": {
       "label": "6-CARD CHARLIE!",
@@ -28,7 +28,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "СЮДА БЛЯ!",
-      "files": ["goida.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["goida.mp3", "jojos-giornos-theme.mp3", "litit-shakhed-z-motorchikom.mp3"]
     },
     "epic_comeback": {
       "label": "КАМБЭК ИЗ БЕЗДНЫ",
@@ -37,7 +37,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "ВЫТАЩИЛ!",
-      "files": ["gitler.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["gitler.mp3", "cat-vibing-to-ievan-polkka.mp3", "slavianskii-zazhim-iaitsami (1).mp3"]
     },
     "streak_lose_7": {
       "label": "БЕЗДНА (7+ ЛУЗОВ)",
@@ -46,7 +46,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "МРАЗЬ УСАТАЯ",
-      "files": ["bliaiaiat.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["bliaiaiat.mp3", "bozhe-pomilui.mp3", "iobanyi-rot-etogo-kazino.mp3"]
     },
     "double_11_brick": {
       "label": "КИРПИЧ НА ДАБЛЕ С 11",
@@ -55,7 +55,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "ЧМО",
-      "files": ["ok-pidor.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["ok-pidor.mp3", "chto-za-pidor-na-moem-rabochem-meste.mp3", "ia-khochu-voniuchii-khui.mp3"]
     },
     "double_11_god": {
       "label": "ДАБЛ С 11 → РОВНО 21!",
@@ -64,7 +64,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "СЮДА БЛЯ!",
-      "files": ["s-kh-li-tisha-takaia.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["s-kh-li-tisha-takaia.mp3", "spasti-10-detei.mp3", "sebalos-chudishche.mp3"]
     },
     "dealer_bj": {
       "label": "БЛЭКДЖЕК У ДИЛЕРА",
@@ -73,7 +73,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "УСАТЫЙ ПИДОРАС",
-      "files": ["gay.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["gay.mp3", "o-kurwa.mp3", "poshla-na-griaznaia-shl-a.mp3"]
     },
     "player_bj": {
       "label": "ТВОЙ БЛЭКДЖЕК",
@@ -82,7 +82,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "СЮДА БЛЯ!",
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["hell-yeah.mp3", "staryi-bog-ty-videl-kakie-u-menia-ogromnye.mp3", "mister-bist-depnul-doma-v-kazik.mp3"]
     },
     "dealer_4card_miracle": {
       "label": "ДИЛЕР ДОБРАЛ 20-21 ИЗ 4+ КАРТ",
@@ -91,7 +91,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "МОШЕННИК",
-      "files": ["brain-fart.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["brain-fart.mp3", "nolik-bombit.mp3", "TODO_3.mp3"]
     },
     "split_funeral": {
       "label": "СПЛИТ В ГРОБ (ОБЕ В МИНУС)",
@@ -100,7 +100,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "МРАЗЬ УСАТАЯ",
-      "files": ["chto-pochemu-ia-che-rnyi.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["chto-pochemu-ia-che-rnyi.mp3", "stop-it-get-some-help.mp3", "depression-indian.mp3"]
     },
     "split_sweep": {
       "label": "СПЛИТ ЗАШЁЛ ОБЕИМИ РУКАМИ",
@@ -109,7 +109,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "ВЫТАЩИЛ!",
-      "files": ["ukh-ty-bliadeg-deg.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["ukh-ty-bliadeg-deg.mp3", "ia-liubliu-raznyi.mp3", "hey-thats-pretty-good.mp3"]
     },
     "double_push_robbery": {
       "label": "ОГРАБЛЕНИЕ: ПУШ НА ДАБЛЕ",
@@ -118,7 +118,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "СТЕРВА",
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["luchshe-imet-druga.mp3", "uolter-uberi.mp3", "zhdi-doks-zhdi-svat.mp3"]
     },
     "big_save": {
       "label": "КРУПНОЕ ЗАКРЫТИЕ ДЕФИЦИТА",
@@ -127,7 +127,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "ВЫТАЩИЛ!",
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["mellstroy-ia-pomylsia-khakhakha.mp3", "stonks.mp3", "uolter-uberi.mp3"]
     },
     "lose_with_20": {
       "label": "ПРОИГРАЛ С 20 НА РУКАХ",
@@ -136,7 +136,7 @@
       "cooldown": 10,
       "wheel": true,
       "wheelSector": "МОШЕННИК",
-      "files": ["slysh-1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["slysh-1.mp3", "ia-vnebrachnyi-syn-taiskoi-shliukhi.mp3", "nein-halt-die-fresse.mp3"]
     },
     "streak_win_5": {
       "label": "ВИНСТРИК 5+ ПОДРЯД",
@@ -145,7 +145,7 @@
       "cooldown": 0,
       "wheel": true,
       "wheelSector": "СЮДА БЛЯ!",
-      "files": ["zdravstvuite-nichtozhnye-nishchie-smertnye.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["zdravstvuite-nichtozhnye-nishchie-smertnye.mp3", "el-rap-de-peru.mp3", "so-mnoi-voiuet-ssha.mp3"]
     },
     "streak_lose_4": {
       "label": "ЛУЗСТРИК 4-6 ПОДРЯД",
@@ -154,7 +154,7 @@
       "cooldown": 12,
       "wheel": true,
       "wheelSector": "МРАЗЬ УСАТАЯ",
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["khomiak-na-svo.mp3", "eto-raion-dlia-geev.mp3", "prosto-daite-uzhe-pult-ot-iaderki.mp3"]
     },
     "double_pain": {
       "label": "СЛИВ ОБЫЧНОГО ДАБЛА",
@@ -163,7 +163,7 @@
       "cooldown": 10,
       "wheel": true,
       "wheelSector": "ЧМО",
-      "files": ["stony-250.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["stony-250.mp3", "nikhuia-sebe.mp3", "slendytubbies-tinky-winky.mp3"]
     },
     "push_robbery": {
       "label": "ПУШ НА 20 ИЛИ 21",
@@ -172,7 +172,7 @@
       "cooldown": 15,
       "wheel": true,
       "wheelSector": "СТЕРВА",
-      "files": ["okh-zria-ia-tuda-polez.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["okh-zria-ia-tuda-polez.mp3", "staryi-bog-vovchik.mp3", "da-ty-che.mp3"]
     },
     "charlie_5_tension": {
       "label": "5 КАРТ НА РУКАХ — ШАГ ДО ЧАРЛИ",
@@ -188,7 +188,7 @@
       "chance": 0.85,
       "cooldown": 12,
       "wheel": false,
-      "files": ["pribyl-godzho-satoru.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["pribyl-godzho-satoru.mp3", "vinks-fonk.mp3", "happy-happy-happy-cat.mp3"]
     },
     "bust_22": {
       "label": "ПЕРЕБОР НА 22",
@@ -197,7 +197,7 @@
       "cooldown": 15,
       "wheel": true,
       "wheelSector": "ЛОХ",
-      "files": ["stop-mne-ne-priiatno.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["stop-mne-ne-priiatno.mp3", "ekhkhkhkh-bliat.mp3", "zhizn-eto-prosto-povod-poest-govna.mp3"]
     },
     "win_trash_hand": {
       "label": "ПОБЕДА С МУСОРОМ (≤16)",
@@ -205,7 +205,7 @@
       "chance": 0.65,
       "cooldown": 20,
       "wheel": false,
-      "files": ["trollface-smile.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["trollface-smile.mp3", "khapni-vialogo-dzhundzhurika.mp3", "uletaiu-na-gaiti.mp3"]
     },
     "win_1_point": {
       "label": "ПОБЕДА В ОДНО ОЧКО",
@@ -213,7 +213,7 @@
       "chance": 0.55,
       "cooldown": 20,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["cat-laughing-at-you.mp3", "wow-kongouratulations.mp3", "TODO_3.mp3"]
     },
     "split_push": {
       "label": "СПЛИТ В НОЛЬ (1 WIN / 1 LOSE)",
@@ -221,7 +221,7 @@
       "chance": 0.8,
       "cooldown": 15,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["ia-em-penisy-na-zavtra.mp3", "my-pidory.mp3", "sistema-poiska-pi-sa.mp3"]
     },
     "tactical_surr": {
       "label": "ТАКТИЧЕСКИЙ EARLY SURRENDER",
@@ -229,7 +229,7 @@
       "chance": 0.7,
       "cooldown": 15,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["linder.mp3", "TODO_2.mp3", "TODO_3.mp3"]
     },
     "streak_win_3": {
       "label": "ВИНСТРИК 3 ПОДРЯД",
@@ -237,7 +237,7 @@
       "chance": 0.75,
       "cooldown": 25,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["ia-potianu-tebia-zapisku.mp3", "podlaia-evreiskaia-muzyka.mp3", "idi-nakhui-pudzh.mp3"]
     },
     "act_split_aces": {
       "label": "НАЖАЛ СПЛИТ НА ТУЗАХ",
@@ -245,7 +245,7 @@
       "chance": 1.0,
       "cooldown": 0,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["blue-lobster-meme.mp3", "patsany-trevoga-ded-sbezhal.mp3", "TODO_3.mp3"]
     },
     "act_double_11": {
       "label": "НАЖАЛ ДАБЛ НА 11",
@@ -253,7 +253,7 @@
       "chance": 0.9,
       "cooldown": 8,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["kid-slap-oh.mp3", "TODO_2.mp3", "TODO_3.mp3"]
     },
     "act_double_10": {
       "label": "НАЖАЛ ДАБЛ НА 10",
@@ -261,7 +261,7 @@
       "chance": 0.75,
       "cooldown": 12,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["ispantsy.mp3", "TODO_2.mp3", "TODO_3.mp3"]
     },
     "act_hit_suicide": {
       "label": "ДОБОР НА ЖЁСТКИХ 15-16+",
@@ -269,7 +269,7 @@
       "chance": 0.6,
       "cooldown": 18,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["encara-messi.mp3", "TODO_2.mp3", "TODO_3.mp3"]
     },
     "deal_pair_aces": {
       "label": "РАЗДАЛИ ДВА ТУЗА ПОД СПЛИТ",
@@ -277,7 +277,7 @@
       "chance": 1.0,
       "cooldown": 0,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["lets-go-gambling.mp3", "hello-its-john-cena.mp3", "TODO_3.mp3"]
     },
     "deal_11": {
       "label": "РАЗДАЛИ 11 НА РУКУ",
@@ -285,7 +285,7 @@
       "chance": 0.65,
       "cooldown": 15,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["tvoi-vysokii-shans-na-bolshoi-drop-musor-drop.mp3", "o-bratik-ty-che-tozhe-zdes-litvin.mp3", "TODO_3.mp3"]
     },
     "deal_pair_8": {
       "label": "РАЗДАЛИ ПАРУ ВОСЬМЁРОК",
@@ -293,7 +293,7 @@
       "chance": 0.7,
       "cooldown": 20,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["uzbeki-spiat.mp3", "TODO_2.mp3", "TODO_3.mp3"]
     },
     "deal_20": {
       "label": "РАЗДАЛИ ГОТОВЫЕ 20",
@@ -301,7 +301,7 @@
       "chance": 0.4,
       "cooldown": 30,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["ivan-kurapov-prank.mp3", "asian-gong-music.mp3", "dexter-song-2.mp3"]
     },
     "deal_doom": {
       "label": "15-16 ПРОТИВ ТУЗА ИЛИ ДЕСЯТКИ",
@@ -309,7 +309,7 @@
       "chance": 0.5,
       "cooldown": 25,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["battotai-drip-remix.mp3", "r2d2-scream.mp3", "khomiak-troll-ksivik.mp3"]
     },
     "high_stakes_start": {
       "label": "ВЫСОКИЙ ШАГ ПРОГРЕССИИ (ШАГ 5+)",
@@ -317,7 +317,7 @@
       "chance": 0.85,
       "cooldown": 20,
       "wheel": false,
-      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
+      "files": ["i-am-the-one.mp3", "gegagedigedagedago-full.mp3", "TODO_3.mp3"]
     },
     "deck_shuffled": {
       "label": "КОЛОДА ПЕРЕМЕШАНА",

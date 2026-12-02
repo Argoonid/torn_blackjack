@@ -1,14 +1,15 @@
 // ==UserScript==
-// @name         Torn BJ Suite v1.6 (Modular Neon UI + Button Advisor + 39 SFX)
+// @name         Torn BJ Suite v1.7 (Modular Neon UI + Interactive Dealer + Button Advisor + 39 SFX)
 // @namespace    torn.bj.suite
-// @version      1.6.2
-// @description  Modular Torn Blackjack suite: button-glow advisor, live balance auto-base, neon graphite felt, focus spotlight, 39 SFX events
+// @version      1.7.0
+// @description  Modular Torn Blackjack suite: animated dealer mascot, button-glow advisor, live balance auto-base, neon felt, wheel & 39 SFX
 // @updateURL    https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/torn-bj-suite.user.js
 // @downloadURL  https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/torn-bj-suite.user.js
 // @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/strategy.js?v=1.6.2
-// @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/wheel.js?v=1.6.0
-// @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/audio.js?v=1.6.0
+// @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/wheel.js?v=1.6.4
+// @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/audio.js?v=1.6.3
 // @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/ui.js?v=1.6.2
+// @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/dealer.js?v=1.7.0
 // @match        https://www.torn.com/page.php?sid=blackjack*
 // @match        https://www.torn.com/loader.php?sid=blackjack*
 // @run-at       document-start
@@ -32,6 +33,7 @@
     THEME_CSS_URL: 'https://argoonid.github.io/torn_blackjack/dist/theme.css',
     CATALOG_URL: 'https://argoonid.github.io/torn_blackjack/dist/catalog.json',
     SFX_CONFIG_URL: 'https://argoonid.github.io/torn_blackjack/dist/sfx-events.json',
+    DEALER_SPRITE_URL: 'https://argoonid.github.io/torn_blackjack/dist/dealer/dealer_sprites.webp',
     MAX_TABLE_CAP: 100_000_000,
     TARGET_STEPS: 9,
     HIGH_STEP_THRESHOLD: 4,
@@ -59,7 +61,7 @@
     graphiteTheme: true, focusOnPanelOpen: true, manualFocus: false,
     hudCollapsed: false, hudHidden: false, hudPos: null,
     catalog: { decks: { default: { name: 'Стандартная Torn', enabled: false } } },
-    sfxConfig: { maxDurationMs: 5000, baseUrl: '', events: {} },
+    sfxConfig: { maxDurationMs: 7000, baseUrl: '', events: {} },
     round: null, lastProcessedGameId: null,
     adviceText: 'Жду раздачу...', adviceType: 'neutral', lastEventLabel: '—',
   };
@@ -254,6 +256,7 @@
         state.adviceText = adv.text; state.adviceType = adv.type;
         BJ.strategy.highlightButton(adv.step);
         setTimeout(() => BJ.strategy.highlightButton(adv.step), 90);
+        BJ.dealer?.onRound({ pScore, pHandLen: pHand.length, doubled: Boolean(state.round?.doubled) });
       }
 
       if (db.roundNotEnded === false && gameId && gameId !== state.lastProcessedGameId) {
@@ -273,13 +276,17 @@
         if (delta > 0) { state.deficit = Math.max(0, state.deficit - delta); state.streak = state.streak >= 0 ? state.streak + 1 : 1; }
         else if (delta < 0) { state.deficit += Math.abs(delta); state.streak = state.streak <= 0 ? state.streak - 1 : -1; }
         setAccVal('deficit', state.deficit); setAccVal('streak', state.streak);
-
         recalcBaseIfAuto(false);
 
         const isPlayerBj = !isSplited && pHand.length === 2 && pScore === 21 && delta > 0;
         const isDealerBj = dHand.length === 2 && dScore === 21 && delta < 0;
+        const isCharlie = pHand.length >= 6 && pScore <= 21 && delta > 0;
+        const isSurrender = resLow.includes('surrender');
+
+        BJ.dealer?.onOutcome({ delta, isPlayerBj, isDealerBj, isCharlie, isSurrender, doubled: Boolean(r.doubled), pScore, dScore, prevStreak, prevDeficit });
+
         const evs = [];
-        if (resLow.includes('surrender')) evs.push({ tag: 'tactical_surr', sub: `-$${Math.abs(delta).toLocaleString()}` });
+        if (isSurrender) evs.push({ tag: 'tactical_surr', sub: `-$${Math.abs(delta).toLocaleString()}` });
         else {
           if (isPlayerBj && state.lastWasPlayerBj) evs.push({ tag: 'player_bj_b2b', sub: 'BACK-TO-BACK BJ!' });
           if (isDealerBj && state.lastWasDealerBj) evs.push({ tag: 'dealer_bj_b2b', sub: '2x ДИЛЕР BJ ПОДРЯД' });
@@ -288,7 +295,7 @@
             else if (pScore <= 15) evs.push({ tag: 'double_11_brick', sub: `11 → ${pScore}` });
           }
           if (delta > 0) {
-            if (pHand.length >= 6 && pScore <= 21) evs.push({ tag: 'charlie_6', sub: '6-Card Charlie!' });
+            if (isCharlie) evs.push({ tag: 'charlie_6', sub: '6-Card Charlie!' });
             if (isPlayerBj) evs.push({ tag: 'player_bj', sub: 'Natural 21' });
             if (prevStreak <= -5 && state.deficit === 0) evs.push({ tag: 'epic_comeback', sub: `Снял ${Math.abs(prevStreak)}L!` });
             else if ((prevDeficit >= 1_000_000 && state.deficit === 0) || delta >= 5_000_000) evs.push({ tag: 'big_save', sub: `+$${delta.toLocaleString()}` });
@@ -348,6 +355,7 @@
     setAccVal('deficit', state.deficit); setAccVal('base_bet', state.baseBet);
     setAccVal('streak', state.streak); setAccVal('deck', state.activeDeck);
     BJ.ui.populateSelects(); BJ.ui.applyDeckSkin(state.activeDeck); BJ.ui.render();
+    BJ.dealer?.syncFromState();
   }
 
   try {
@@ -383,10 +391,11 @@
       const ctx = {
         state, CFG, setAccVal, apiReq, syncFromNeon, syncBalanceFromDom, recalcBaseIfAuto,
         addStyle: GM_addStyle, setClipboard: GM_setClipboard,
-        switchAccount: (nextTag) => { GM_setValue('bj_active_tag', nextTag); loadLocalAccountState(nextTag); },
+        switchAccount: (nextTag) => { GM_setValue('bj_active_tag', nextTag); loadLocalAccountState(nextTag); BJ.dealer?.syncFromState(); },
       };
       BJ.audio.init(ctx);
       BJ.ui.mount(ctx);
+      BJ.dealer?.mount(ctx);
 
       syncBalanceFromDom();
       setTimeout(syncBalanceFromDom, 500);
