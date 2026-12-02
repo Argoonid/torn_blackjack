@@ -317,7 +317,7 @@
       "chance": 0.85,
       "cooldown": 20,
       "wheel": false,
-      "files": ["i-am-the-one.mp3", "gegagedigedagedago-full.mp3", "TODO_3.mp3"]
+      "files": ["TODO_1.mp3", "TODO_2.mp3", "TODO_3.mp3"]
     },
     "deck_shuffled": {
       "label": "КОЛОДА ПЕРЕМЕШАНА",
