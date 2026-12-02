@@ -11,10 +11,12 @@ GEN_ORDER = ["A", "K", "Q", "J", "10", "9", "8", "7", "6", "5", "4", "3", "2"]
 # Порядок строк в вертикальном спрайте Torn сверху вниз (A -> 2)
 TORN_ORDER = ["A", "K", "Q", "J", "10", "9", "8", "7", "6", "5", "4", "3", "2"]
 
-# 3x HiDPI: в CSS остаётся 112x1976 и 90x130, а реальных пикселей в 9 раз больше
+# 3x HiDPI: в CSS остаётся 112x1976 и 90x130, реальных пикселей в 9 раз больше
 SCALE = 3
 SHEET_W, SLOT_H = 112 * SCALE, 152 * SCALE
 CARD_W, CARD_H = 90 * SCALE, 130 * SCALE
+PAD_X = (SHEET_W - CARD_W) // 2   # 11px * SCALE — родной отступ ячейки Torn
+PAD_Y = (SLOT_H - CARD_H) // 2    # 11px * SCALE
 CORNER_RADIUS = 6 * SCALE
 
 
@@ -61,14 +63,14 @@ def find_segments(profile: np.ndarray, expected: int, min_len: int):
 
 
 def tight_trim(diff_cell: np.ndarray, is_light_bg: bool):
-    """Дорезает остаточный зазор (белый край Бубен / чёрную кайму) ровно до рамки карты."""
-    thr = 32 if is_light_bg else 20
+    """Дорезает остаточный зазор (белый край Бубен / мягкий ореол на тёмном) ровно до рамки карты."""
+    thr = 32 if is_light_bg else 26
     mask = diff_cell > thr
     col_cov = mask.mean(axis=0)
     row_cov = mask.mean(axis=1)
 
-    xs = np.where(col_cov > 0.28)[0]
-    ys = np.where(row_cov > 0.28)[0]
+    xs = np.where(col_cov > 0.30)[0]
+    ys = np.where(row_cov > 0.30)[0]
     if len(xs) < 20 or len(ys) < 20:
         return 0, 0, diff_cell.shape[1], diff_cell.shape[0]
 
@@ -87,7 +89,7 @@ def detect_grid_boxes(img: Image.Image, cols: int = 5, rows: int = 3):
     is_light_bg = float(bg.mean()) > 127.0
     diff = np.abs(arr - bg).max(axis=2)
 
-    pix_thr = 30 if is_light_bg else 22
+    pix_thr = 30 if is_light_bg else 24
     col_profile = (diff > pix_thr).mean(axis=0)
     row_profile = (diff > pix_thr).mean(axis=1)
 
@@ -104,9 +106,9 @@ def detect_grid_boxes(img: Image.Image, cols: int = 5, rows: int = 3):
 
 def prepare_card(crop: Image.Image) -> Image.Image:
     card = crop.resize((CARD_W, CARD_H), Image.Resampling.LANCZOS)
-    card = card.filter(ImageFilter.UnsharpMask(radius=1.0, percent=110, threshold=2))
+    card = card.filter(ImageFilter.UnsharpMask(radius=0.85, percent=105, threshold=2))
 
-    # Скругление углов в прозрачность, чтобы не торчали острые уголки на графите
+    # Скругление углов в прозрачность
     mask = Image.new("L", (CARD_W, CARD_H), 0)
     draw = ImageDraw.Draw(mask)
     draw.rounded_rectangle((0, 0, CARD_W - 1, CARD_H - 1), radius=CORNER_RADIUS, fill=255)
@@ -125,12 +127,13 @@ def build_suit(suit: str):
 
     strip = Image.new("RGBA", (SHEET_W, SLOT_H * len(TORN_ORDER)), (0, 0, 0, 0))
     for idx, rank in enumerate(TORN_ORDER):
-        strip.paste(cards_by_rank[rank], (0, idx * SLOT_H), cards_by_rank[rank])
+        strip.paste(cards_by_rank[rank], (PAD_X, idx * SLOT_H + PAD_Y), cards_by_rank[rank])
 
     strip.save(OUT_DIR / f"{suit}.webp", "WEBP", quality=94, method=6)
     b0 = boxes[0]
-    print(f"OK: {suit}.webp | bg={'light' if is_light_bg else 'dark'} | card0={b0[2]-b0[0]}x{b0[3]-b0[1]} -> {CARD_W}x{CARD_H}")
+    print(f"OK: {suit}.webp | bg={'light' if is_light_bg else 'dark'} | card0={b0[2]-b0[0]}x{b0[3]-b0[1]} -> {CARD_W}x{CARD_H} (pad {PAD_X}px)")
 
+    # Рубашка рендерится напрямую в 90x130 (без полей ячейки)
     if suit == "spades":
         back_card = prepare_card(img.crop(boxes[14]))
         back_card.save(OUT_DIR / "back.webp", "WEBP", quality=94, method=6)

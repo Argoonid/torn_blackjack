@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Torn BJ Suite v1.7 (Modular Neon UI + Interactive Dealer + Button Advisor + 39 SFX)
 // @namespace    torn.bj.suite
-// @version      1.7.0
+// @version      1.7.1
 // @description  Modular Torn Blackjack suite: animated dealer mascot, button-glow advisor, live balance auto-base, neon felt, wheel & 39 SFX
 // @updateURL    https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/torn-bj-suite.user.js
 // @downloadURL  https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/torn-bj-suite.user.js
@@ -9,7 +9,7 @@
 // @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/wheel.js?v=1.6.4
 // @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/audio.js?v=1.6.3
 // @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/ui.js?v=1.6.2
-// @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/dealer.js?v=1.7.0
+// @require      https://raw.githubusercontent.com/Argoonid/torn_blackjack/main/src/dealer.js?v=1.7.1
 // @match        https://www.torn.com/page.php?sid=blackjack*
 // @match        https://www.torn.com/loader.php?sid=blackjack*
 // @run-at       document-start
